@@ -5,8 +5,20 @@
 .c{max-width:520px;display:grid;gap:14px;text-align:center}h1{font:700 30px/1.15 Georgia,serif;margin:0}p{margin:0;color:#c3cad2}a{color:#eef1f4}.s{width:28px;height:28px;border:3px solid #333a44;border-top-color:#eef1f4;border-radius:50%;margin:0 auto;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}</style></head>
 <body><div class="c" id="c"><div class="s" aria-hidden="true"></div><p>Открываем систему… · Opening the system…</p></div>
 <script>
-fetch('system.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
-  if(j&&j.url){location.replace(j.url);return;}
-  throw 0;
-}).catch(()=>{document.getElementById('c').innerHTML='<h1>Система откроется на живом показе</h1><p>Сейчас рабочая система показывается по видеосвязи. Напишите — пришлю доступ на время показа.</p><p style="color:#8b94a0">The live system is shown on a video call. Message us for access during the walkthrough.</p><p><a href="./">← Назад к обзору · Back</a></p>';});
+var c=document.getElementById('c'),n=0;
+function wait(msg){c.innerHTML='<div class="s" aria-hidden="true"></div><p>'+msg+'</p><p style="color:#8b94a0;font-size:14px">Страница откроется сама · Opens automatically</p>';}
+function ping(u){return Promise.race([fetch(u+'health?'+Date.now(),{mode:'no-cors',cache:'no-store'}),new Promise(function(_,r){setTimeout(r,8000)})]);}
+function go(){
+  fetch('system.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.url) throw 0;
+    var u=j.url.replace(/\/?$/,'/');
+    return ping(u).then(function(){location.replace(u)});
+  }).catch(function(){
+    n++;
+    if(n>30){c.innerHTML='<h1>Система перезапускается</h1><p>Обычно это 1–2 минуты. Обновите страницу чуть позже.</p><p style="color:#8b94a0">The system is restarting. Please refresh in a minute.</p><p><a href="system.html">Обновить · Refresh</a></p>';return;}
+    wait(n<3?'Открываем систему… · Opening the system…':'Система запускается, ещё несколько секунд… · Starting up…');
+    setTimeout(go,10000);
+  });
+}
+go();
 </script></body></html>
