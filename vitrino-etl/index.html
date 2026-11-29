@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Falcon · Vitrino и ETL Group</title>
+<meta property="og:title" content="Falcon · Vitrino и ETL Group">
+<meta property="og:description" content="Ваши ролики и запуск публикаций">
+<meta property="og:image" content="https://gev44.github.io/falcon-content-factory/og.png">
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--bg:#0e0f13;--card:#171920;--line:#2a2d36;--ink:#f2f3f5;--mut:#9aa0ad;--acc:#d4974a;--ok:#4cc38a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo b{font-family:Georgia,serif;font-size:20px}.logo small{display:block;letter-spacing:.18em;font-size:10px;color:var(--mut)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);padding:6px 12px;font-weight:600;cursor:pointer}.lang button.on{background:var(--ink);color:#111}
+h1{font-family:Georgia,serif;font-size:clamp(28px,6vw,44px);line-height:1.1;margin:18px 0 8px}
+.lead{color:var(--mut);font-size:17px;margin:0 0 18px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:40px 0 14px}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.reels{grid-template-columns:1fr 1fr}.reels .r:last-child{grid-column:span 2;max-width:50%;justify-self:center}}
+@media(max-width:420px){.reels{grid-template-columns:1fr}.reels .r:last-child{grid-column:auto;max-width:none}}
+.r{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.r video{width:100%;aspect-ratio:9/16;display:block;background:#000}
+.r div{padding:10px 12px}.r b{display:block}.r span{color:var(--mut);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:720px){.steps{grid-template-columns:1fr 1fr}}
+.s{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.s em{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#111;font-weight:700;margin:0 8px 6px 0}
+.s p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.todo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.todo>div{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.todo>div:last-child{border:0}
+.todo .n{flex:0 0 28px;height:28px;border-radius:8px;background:#252832;display:grid;place-items:center;font-weight:700;color:var(--acc)}
+.todo p{margin:2px 0 0;color:var(--mut);font-size:14px}.path{white-space:normal;color:var(--ink);background:#22252e;border-radius:6px;padding:1px 6px;font-size:13px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px}
+.q fieldset{border:0;padding:12px 0 4px;margin:0;border-bottom:1px solid var(--line)}
+.q legend{font-weight:700;padding:0;margin:0 8px 6px 0}
+.q label{display:inline-flex;align-items:center;gap:8px;margin:4px 14px 4px 0;font-size:15px;cursor:pointer}
+.q input[type=checkbox],.q input[type=radio]{width:18px;height:18px;accent-color:var(--acc)}
+.q textarea{width:100%;min-height:70px;background:#0f1116;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-top:6px}
+.btn{margin-top:14px;width:100%;background:var(--acc);color:#111;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+.done{color:var(--ok);font-size:14px;text-align:center;margin-top:8px;min-height:20px}
+ul.safe{padding-left:18px;color:var(--mut)}ul.safe li{margin:6px 0}
+footer{color:var(--mut);font-size:13px;padding:40px 0 30px;text-align:center}
+[data-l="en"]{display:none}body.en [data-l="ru"]{display:none}body.en [data-l="en"]{display:revert}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="logo"><b>Falcon</b><small>CONTENT FACTORY</small></div>
+<div class="lang"><button id="bru" class="on">RU</button><button id="ben">EN</button></div></header>
+
+<h1><span data-l="ru">Vitrino и ETL Group</span><span data-l="en">Vitrino and ETL Group</span></h1>
+<p class="lead"><span data-l="ru">Ваши ролики готовы. Осталась пара коротких шагов, и публикации пойдут каждый день.</span><span data-l="en">Your reels are ready. A couple of short steps left, then posts go out every day.</span></p>
+<span class="pill"><i></i><span data-l="ru">Готово к запуску · 1 ролик в день</span><span data-l="en">Ready to launch · 1 reel a day</span></span>
+
+<h2><span data-l="ru">Ваши ролики</span><span data-l="en">Your reels</span></h2>
+<div class="reels">
+ <div class="r"><video controls playsinline preload="none" data-v="vitrino_flyover_philadelphia"></video><div><b><span data-l="ru">Vitrino · Полёт сокола</span><span data-l="en">Vitrino · Falcon flight</span></b><span data-l="ru">Сокол парит над Филадельфией. 13 с</span><span data-l="en">A falcon soars over Philadelphia. 13 s</span></div></div>
+ <div class="r"><video controls playsinline preload="none" data-v="vitrino_philadelphia"></video><div><b><span data-l="ru">Vitrino · Филадельфия</span><span data-l="en">Vitrino · Philadelphia</span></b><span data-l="ru">Всё о городе в одном месте. 32 с</span><span data-l="en">The whole city in one place. 30 s</span></div></div>
+ <div class="r"><video controls playsinline preload="none" data-v="etl_group_produkty"></video><div><b><span data-l="ru">ETL Group · 5 программ</span><span data-l="en">ETL Group · 5 products</span></b><span data-l="ru">Lexivo, AltekLoads, CargoETL, Trucklink, List of Loads. 43 с</span><span data-l="en">Lexivo, AltekLoads, CargoETL, Trucklink, List of Loads. 40 s</span></div></div>
+</div>
+
+<h2><span data-l="ru">Как это работает</span><span data-l="en">How it works</span></h2>
+<div class="steps">
+ <div class="s"><em>1</em><b><span data-l="ru">Готовим</span><span data-l="en">Create</span></b><p><span data-l="ru">Ролики по вашим темам, только факты с вашего сайта.</span><span data-l="en">Reels on your topics, only facts from your website.</span></p></div>
+ <div class="s"><em>2</em><b><span data-l="ru">Проверяем</span><span data-l="en">Check</span></b><p><span data-l="ru">Качество, длина, субтитры, права, пометка ИИ. С ошибкой ролик не выйдет.</span><span data-l="en">Quality, length, captions, rights, AI label. A reel with an issue never goes out.</span></p></div>
+ <div class="s"><em>3</em><b><span data-l="ru">Ставим в расписание</span><span data-l="en">Schedule</span></b><p><span data-l="ru">На неделю вперёд в ваших соцсетях, от имени вашей компании.</span><span data-l="en">A week ahead on your own accounts, posted as your company.</span></p></div>
+ <div class="s"><em>4</em><b><span data-l="ru">Выходит каждый день</span><span data-l="en">Out every day</span></b><p><span data-l="ru">Vitrino — только в Vitrino, ETL — только в ETL. Никогда не смешиваем.</span><span data-l="en">Vitrino only to Vitrino, ETL only to ETL. Never mixed.</span></p></div>
+</div>
+
+<h2><span data-l="ru">Что нужно от вас</span><span data-l="en">What we need from you</span></h2>
+<div class="todo">
+ <div><span class="n">1</span><div><b><span data-l="ru">Instagram — профессиональный аккаунт</span><span data-l="en">Instagram: professional account</span></b>
+  <p><span data-l="ru">Профиль → ☰ → <span class="path">Настройки → Тип аккаунта и инструменты → Переключиться на профессиональный → Бизнес</span>. Там же свяжите его со страницей Facebook компании.</span><span data-l="en">Profile → ☰ → <span class="path">Settings → Account type and tools → Switch to professional → Business</span>. In the same place, connect it to the company's Facebook Page.</span></p></div></div>
+ <div><span class="n">2</span><div><b><span data-l="ru">Добавьте Гева в Meta Business Suite</span><span data-l="en">Add Gev to Meta Business Suite</span></b>
+  <p><span data-l="ru">Откройте <span class="path">business.facebook.com → Настройки → Люди → Пригласить</span>, укажите почту Гева и дайте доступ к контенту страниц Facebook и Instagram. Так он ставит ролики в расписание прямо в ваших аккаунтах. Отдельно для Vitrino и ETL Group.</span><span data-l="en">Open <span class="path">business.facebook.com → Settings → People → Invite</span>, enter Gev's email and give content access to the Facebook Pages and Instagram accounts. Then he schedules reels right in your accounts. Separately for Vitrino and ETL Group.</span></p></div></div>
+ <div><span class="n">3</span><div><b><span data-l="ru">YouTube (если нужен)</span><span data-l="en">YouTube (if you want it)</span></b>
+  <p><span data-l="ru"><span class="path">YouTube Studio → Настройки → Разрешения → Пригласить</span>, роль «Редактор».</span><span data-l="en"><span class="path">YouTube Studio → Settings → Permissions → Invite</span>, role Editor.</span></p></div></div>
+</div>
+<p class="lead" style="font-size:14px;margin-top:10px"><span data-l="ru">Пароли не нужны. Доступ можно убрать в любой момент в тех же настройках. TikTok подключим следующим шагом.</span><span data-l="en">No passwords needed. You can remove access any time in the same settings. TikTok comes next.</span></p>
+
+<h2><span data-l="ru">Ваши ответы</span><span data-l="en">Your answers</span></h2>
+<form class="q" id="f">
+ <fieldset><legend><span data-l="ru">Язык постов</span><span data-l="en">Post language</span></legend>
+  <label><input type="radio" name="lang" value="RU"><span data-l="ru">Русский</span><span data-l="en">Russian</span></label>
+  <label><input type="radio" name="lang" value="EN"><span data-l="ru">Английский</span><span data-l="en">English</span></label>
+  <label><input type="radio" name="lang" value="RU+EN"><span data-l="ru">Оба, отдельными постами</span><span data-l="en">Both, separate posts</span></label></fieldset>
+ <fieldset><legend><span data-l="ru">Публикация</span><span data-l="en">Publishing</span></legend>
+  <label><input type="radio" name="mode" value="auto"><span data-l="ru">Сразу, без одобрения</span><span data-l="en">Right away, no approval</span></label>
+  <label><input type="radio" name="mode" value="approve"><span data-l="ru">Сначала показывать мне план недели</span><span data-l="en">Show me the week plan first</span></label></fieldset>
+ <fieldset><legend><span data-l="ru">Время (Нью-Йорк)</span><span data-l="en">Time (New York)</span></legend>
+  <label><input type="radio" name="time" value="9:00">9:00</label>
+  <label><input type="radio" name="time" value="12:00">12:00</label>
+  <label><input type="radio" name="time" value="18:00">18:00</label></fieldset>
+ <fieldset><legend><span data-l="ru">Соцсети</span><span data-l="en">Networks</span></legend>
+  <label><input type="checkbox" name="net" value="Instagram">Instagram</label>
+  <label><input type="checkbox" name="net" value="Facebook">Facebook</label>
+  <label><input type="checkbox" name="net" value="YouTube">YouTube</label>
+  <label><input type="checkbox" name="net" value="TikTok">TikTok</label></fieldset>
+ <fieldset style="border:0"><legend><span data-l="ru">Темы на месяц</span><span data-l="en">Topics for the month</span></legend>
+  <textarea name="topics" placeholder="Vitrino: города, услуги, события…  ETL: вакансии водителей, программы…"></textarea></fieldset>
+ <button class="btn" type="submit"><span data-l="ru">Отправить ответы Геву</span><span data-l="en">Send answers to Gev</span></button>
+ <div class="done" id="done"></div>
+</form>
+
+<h2><span data-l="ru">Честно и безопасно</span><span data-l="en">Honest and safe</span></h2>
+<ul class="safe">
+ <li><span data-l="ru">На каждом ролике «Создано с помощью ИИ», в соцсетях ставим отметку ИИ-контента — так требуют площадки.</span><span data-l="en">Every reel says “Made with AI”, and we set the AI-content label, as platforms require.</span></li>
+ <li><span data-l="ru">Не выдумываем цифры и отзывы: только то, что есть на вашем сайте.</span><span data-l="en">No invented numbers or reviews: only what is on your website.</span></li>
+ <li><span data-l="ru">Первый пост — полёт сокола над Филадельфией, в день подключения.</span><span data-l="en">First post: the falcon flight over Philadelphia, on the day you connect.</span></li>
+</ul>
+<footer>Falcon Content Factory</footer>
+</div>
+<script>
+const B=document.body;let L='ru';
+try{if(localStorage.getItem('fl')==='en')L='en'}catch(e){}
+function setL(x){L=x;B.classList.toggle('en',x==='en');document.documentElement.lang=x;bru.classList.toggle('on',x==='ru');ben.classList.toggle('on',x==='en');
+ document.querySelectorAll('video[data-v]').forEach(v=>{const s='media/'+v.dataset.v+'_'+x.toUpperCase();if(!v.src.endsWith(s+'.mp4')){v.poster=s+'.jpg';v.src=s+'.mp4'}});
+ try{localStorage.setItem('fl',x)}catch(e){}}
+bru.onclick=()=>setL('ru');ben.onclick=()=>setL('en');setL(L);
+f.onsubmit=async e=>{e.preventDefault();const d=new FormData(f);
+ const t=['Falcon · ответы Зафара','Язык: '+(d.get('lang')||'—'),'Публикация: '+({auto:'сразу',approve:'сначала план недели'}[d.get('mode')]||'—'),
+  'Время (NY): '+(d.get('time')||'—'),'Соцсети: '+(d.getAll('net').join(', ')||'—'),'Темы: '+(d.get('topics')||'—')].join('\n');
+ const ok=L==='en'?'Copied. Paste it into the chat with Gev.':'Скопировано. Вставьте в чат с Гевом.';
+ try{if(navigator.share){await navigator.share({text:t});done.textContent=L==='en'?'Sent.':'Отправлено.';return}}catch(err){if(err&&err.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);done.textContent=ok}catch(err){prompt('',t)}};
+</script>
+</body>
+</html>
